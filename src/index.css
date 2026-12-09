@@ -1,0 +1,349 @@
+@import '@fontsource-variable/manrope';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-extrabold tracking-tight text-navy;
+  }
+  ::selection {
+    background: #FF8A24;
+    color: #092B55;
+  }
+  :focus-visible {
+    outline: 3px solid #FF8A24;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-10;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-orange-700;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-[2px] w-8 bg-orange;
+  }
+  .eyebrow-light {
+    @apply text-orange;
+  }
+  .section-y {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+  .h-display {
+    @apply text-[2.6rem] font-extrabold leading-[1.04] tracking-tight sm:text-6xl lg:text-[4.4rem];
+  }
+  .h-section {
+    @apply text-3xl font-extrabold leading-[1.15] sm:text-4xl lg:text-[2.9rem];
+  }
+}
+
+/* Route lines flowing along dashed paths */
+@keyframes route-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+.route-flow {
+  stroke-dasharray: 6 10;
+  animation: route-flow 4s linear infinite;
+}
+
+/* Pulsing location marker */
+@keyframes ping-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.ping-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ping-ring 2.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-flow,
+  .ping-ring {
+    animation: none;
+  }
+}
+
+/* Honeypot field kept off-screen (not display:none, so naive bots still fill it) */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Signal burst + delivered label (IndiaMap) */
+@keyframes ripple-out {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(4.4);
+    opacity: 0;
+  }
+}
+.ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: ripple-out 1.8s ease-out forwards;
+}
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.delivered-pop {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: pop-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ripple,
+  .delivered-pop {
+    animation: none;
+  }
+}
+
+/* ---------- Fleet scene (CTA background) ---------- */
+/* Two-lane road. All positions are % of the scene height, so vehicles stay on the
+   asphalt at every screen size. Lane height (= vehicle size) is smaller on phones. */
+.fx-section {
+  --fx-h: clamp(190px, 24vw, 300px);
+  --back-h: 0.25;
+  --front-h: 0.34;
+}
+@media (max-width: 639px) {
+  .fx-section {
+    --fx-h: 200px;
+    --back-h: 0.22;
+    --front-h: 0.3;
+  }
+}
+.fx-scene {
+  height: var(--fx-h);
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
+}
+.fx-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 55% 75% at 82% 62%, rgba(255, 138, 36, 0.24), transparent 70%),
+    radial-gradient(ellipse 70% 60% at 20% 100%, rgba(31, 84, 150, 0.35), transparent 70%);
+}
+/* asphalt: bottom 62% of the scene */
+.fx-road {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 62%;
+  background: linear-gradient(to bottom, #0d2f57 0%, #08213f 40%, #051730 100%);
+  box-shadow: 0 -1px 30px rgba(255, 138, 36, 0.2);
+}
+.fx-curb {
+  position: absolute;
+  inset-inline: 0;
+  height: 3px;
+}
+.fx-curb-top {
+  top: 0;
+  background: rgba(255, 176, 103, 0.55);
+}
+.fx-curb-bottom {
+  bottom: 4%;
+  background: rgba(255, 255, 255, 0.28);
+}
+.fx-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(4, 22, 45, 0.35), transparent 40%);
+}
+
+/* one wide svg per lane; translating by exactly one of its 3 periods = seamless loop */
+.fx-lane {
+  position: absolute;
+  left: 0;
+  height: var(--lane-h);
+  max-width: none;
+  will-change: transform;
+  animation: fx-drive var(--dur) linear infinite;
+}
+/* wheels touch the road ~2% of lane height above the svg bottom */
+.fx-back {
+  --lane-h: calc(var(--fx-h) * var(--back-h));
+  --dur: 34s;
+  bottom: 33%;
+  filter: brightness(0.82);
+}
+.fx-front {
+  --lane-h: calc(var(--fx-h) * var(--front-h));
+  --dur: 22s;
+  bottom: 5%;
+  filter: brightness(0.95);
+}
+@keyframes fx-drive {
+  from {
+    transform: translate3d(-33.3333%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* moving centre line between the two lanes */
+.fx-dash {
+  position: absolute;
+  left: -170px;
+  width: calc(100% + 340px);
+  height: 3px;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.55) 0 70px, transparent 70px 170px);
+  will-change: transform;
+  animation: fx-dash 1.4s linear infinite;
+}
+.fx-dash-center {
+  bottom: 31%;
+}
+@keyframes fx-dash {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(170px, 0, 0);
+  }
+}
+
+.fx-paused .fx-lane,
+.fx-paused .fx-dash {
+  animation-play-state: paused;
+}
+/* Reduced-motion users still see the vehicles drive, just more gently. */
+@media (prefers-reduced-motion: reduce) {
+  .fx-back {
+    --dur: 60s;
+  }
+  .fx-front {
+    --dur: 44s;
+  }
+  .fx-dash {
+    animation-duration: 3s;
+  }
+}
+
+/* Destination arrival glow (van has stopped) */
+@keyframes glow-in { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes glow-pulse { 0%,100% { opacity: .9; } 50% { opacity: .55; } }
+.arrive-glow { transform-box: fill-box; transform-origin: center; animation: glow-in .7s ease-out both, glow-pulse 1.8s ease-in-out .7s infinite; }
+@media (prefers-reduced-motion: reduce) { .arrive-glow { animation: none; } }
+
+/* ---------- Clients section ---------- */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  will-change: transform;
+  animation: marquee var(--marquee-dur, 40s) linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+/* pause a lane while the pointer is over it, so a logo can be read */
+@media (hover: hover) {
+  .marquee-mask:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+/* logos fade in/out at the screen edges */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+}
+.client-card {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s;
+}
+.client-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 40px -18px rgba(9, 43, 85, 0.45);
+}
+.clients-dots {
+  background-image: radial-gradient(rgba(9, 43, 85, 0.13) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 30%, transparent 80%);
+}
+@keyframes orb-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(60px, -40px) scale(1.15);
+  }
+}
+.clients-orb {
+  position: absolute;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 9999px;
+  filter: blur(90px);
+  animation: orb-drift 16s ease-in-out infinite;
+}
+.clients-orb-a {
+  top: -12rem;
+  left: -10rem;
+  background: rgba(255, 138, 36, 0.22);
+}
+.clients-orb-b {
+  bottom: -14rem;
+  right: -10rem;
+  background: rgba(31, 84, 150, 0.2);
+  animation-delay: -8s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation-duration: 80s;
+  }
+  .clients-orb {
+    animation: none;
+  }
+}
