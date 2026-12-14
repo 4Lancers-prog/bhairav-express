@@ -12,10 +12,10 @@ export default function Logo({ variant = 'light', className = '' }) {
         className="h-14 w-14 shrink-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
       />
       <span className="flex flex-col leading-none">
-        <span className={`text-[1.15rem] font-extrabold tracking-[0.06em] ${onDark ? 'text-white' : 'text-navy'}`}>
+        <span className={`text-[1.15rem] font-extrabold tracking-[0.06em] ${onDark ? 'text-[#6FA8FF]' : 'text-[#1F3F99]'}`}>
           BHAIRAV
         </span>
-        <span className={`mt-1 text-[0.62rem] font-bold tracking-[0.42em] ${onDark ? 'text-orange' : 'text-orange-700'}`}>
+        <span className={`mt-1 text-[0.62rem] font-bold tracking-[0.42em] ${onDark ? 'text-[#FF5A5F]' : 'text-[#D71920]'}`}>
           EXPRESS
         </span>
       </span>
