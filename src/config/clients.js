@@ -14,4 +14,5 @@ export const CLIENTS = [
   { name: 'OOGE', logo: 'ooge.png' },
   { name: 'Gagan Sayi Ventures India Pvt. Ltd.', logo: 'gagan-sayi-ventures.png' },
   { name: 'Parshva Gift', logo: 'parshva-gift.png' },
+  { name: 'United 21', logo: 'united-21.png' },
 ]
