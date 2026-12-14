@@ -93,10 +93,10 @@ const rearTexture = () =>
     ctx.fillStyle = 'rgba(255,255,255,0.92)'
     ctx.fillRect(60, 252, w - 120, 118)
     ctx.textAlign = 'center'
-    ctx.fillStyle = NAVY
+    ctx.fillStyle = '#1F3F99'
     ctx.font = font(800, 64)
     ctx.fillText('BHAIRAV', w / 2, 318)
-    ctx.fillStyle = '#d96a0b'
+    ctx.fillStyle = '#D71920'
     ctx.font = font(800, 30)
     ctx.fillText('E X P R E S S', w / 2, 358)
     // orange livery band
@@ -128,10 +128,10 @@ const sideTexture = () =>
     ctx.fillRect(0, h - 70, w, 18)
     drawLogo(ctx, logo, 210, 130, 74)
     ctx.textAlign = 'left'
-    ctx.fillStyle = NAVY
+    ctx.fillStyle = '#1F3F99'
     ctx.font = font(800, 92)
     ctx.fillText('BHAIRAV', 310, 150)
-    ctx.fillStyle = '#d96a0b'
+    ctx.fillStyle = '#D71920'
     ctx.font = font(800, 40)
     ctx.fillText('E X P R E S S', 316, 200)
   })
