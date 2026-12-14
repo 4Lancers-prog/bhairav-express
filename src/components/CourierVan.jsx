@@ -149,10 +149,10 @@ const CourierVan = forwardRef(function CourierVan(_, ref) {
       <g ref={brand}>
         <g transform="translate(0 -51.5) skewY(5)">
           <image href="/images/bhairav-logo-128.png" x="55" y="-6" width="11" height="11" />
-          <text x="67.5" y="-0.8" fontSize="4.5" fontWeight="800" fill="#092B55" letterSpacing="0.15" style={{ fontFamily: 'Manrope Variable, system-ui, sans-serif' }}>
+          <text x="67.5" y="-0.8" fontSize="4.5" fontWeight="800" fill="#1F3F99" letterSpacing="0.15" style={{ fontFamily: 'Manrope Variable, system-ui, sans-serif' }}>
             BHAIRAV
           </text>
-          <text x="67.7" y="3.6" fontSize="2.8" fontWeight="800" fill="#e8730f" letterSpacing="0.9" style={{ fontFamily: 'Manrope Variable, system-ui, sans-serif' }}>
+          <text x="67.7" y="3.6" fontSize="2.8" fontWeight="800" fill="#D71920" letterSpacing="0.9" style={{ fontFamily: 'Manrope Variable, system-ui, sans-serif' }}>
             EXPRESS
           </text>
         </g>
