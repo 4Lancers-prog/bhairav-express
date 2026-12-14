@@ -68,10 +68,10 @@ const TopTruck = forwardRef(function TopTruck(_, ref) {
       <g ref={brand}>
         <circle cx="-22" cy="0" r="7.4" fill="#FF8A24" />
         <image href="/images/bhairav-logo-128.png" x="-28.6" y="-6.6" width="13.2" height="13.2" />
-        <text x="-13" y="1.2" fontFamily="Manrope Variable, Manrope, Arial, sans-serif" fontWeight="800" fontSize="6.2" fill="#092B55" letterSpacing="0.2">
+        <text x="-13" y="1.2" fontFamily="Manrope Variable, Manrope, Arial, sans-serif" fontWeight="800" fontSize="6.2" fill="#1F3F99" letterSpacing="0.2">
           BHAIRAV
         </text>
-        <text x="-12.6" y="6.4" fontFamily="Manrope Variable, Manrope, Arial, sans-serif" fontWeight="800" fontSize="3.4" fill="#d96a0b" letterSpacing="1.15">
+        <text x="-12.6" y="6.4" fontFamily="Manrope Variable, Manrope, Arial, sans-serif" fontWeight="800" fontSize="3.4" fill="#D71920" letterSpacing="1.15">
           EXPRESS
         </text>
       </g>
