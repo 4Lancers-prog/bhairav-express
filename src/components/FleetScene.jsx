@@ -76,10 +76,10 @@ const Livery = ({ x, y, logo, size }) => (
   <g>
     <circle cx={x + logo / 2} cy={y + logo / 2} r={logo / 2 + 1.5} fill="#FF8A24" />
     <image href="/images/bhairav-logo-128.png" x={x} y={y} width={logo} height={logo} />
-    <text x={x + logo + logo * 0.22} y={y + logo * 0.55} fontFamily="Manrope Variable, Manrope, Arial, sans-serif" fontWeight="800" fontSize={size} fill="#092B55" letterSpacing="0.5">
+    <text x={x + logo + logo * 0.22} y={y + logo * 0.55} fontFamily="Manrope Variable, Manrope, Arial, sans-serif" fontWeight="800" fontSize={size} fill="#1F3F99" letterSpacing="0.5">
       BHAIRAV
     </text>
-    <text x={x + logo + logo * 0.24} y={y + logo * 0.55 + size * 0.82} fontFamily="Manrope Variable, Manrope, Arial, sans-serif" fontWeight="800" fontSize={size * 0.52} fill="#d96a0b" letterSpacing={size * 0.18}>
+    <text x={x + logo + logo * 0.24} y={y + logo * 0.55 + size * 0.82} fontFamily="Manrope Variable, Manrope, Arial, sans-serif" fontWeight="800" fontSize={size * 0.52} fill="#D71920" letterSpacing={size * 0.18}>
       EXPRESS
     </text>
   </g>
